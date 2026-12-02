@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
-modified: 2016-06-06
+modified: 2026-12-02
 ---
 
 {% include base_path %}
@@ -28,12 +28,23 @@ All of this information is not linked to anything that is personally identifiabl
 
 ### Cookies and Web Beacons
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](http://disqus.com) the next time you leave a comment.
-
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
+This site does not set cookies. If you use the light/dark switch, your choice is kept in your browser's local storage so that it is remembered on your next visit.
 
 If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
 
-#### Google Analytics
+#### Visitor Map
 
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](http://www.google.com/analytics/learn/privacy.html).
+The small world map in the footer is a visitor counter that I run myself on [Cloudflare](https://www.cloudflare.com/). This site does not use Google Analytics or any other third-party analytics service.
+
+When you open a page, your browser contacts the counter, which records:
+
+* the date and time, and the path of the page you opened;
+* the host name of the site that linked you here, if any;
+* your approximate location (country, region, city, coordinates rounded to four decimal places and, where available, postal code and metro area), which Cloudflare estimates from your IP address;
+* the network your connection belongs to (its autonomous system number);
+* your browser, operating system and device type, in general terms such as "Chrome", "macOS" and "Desktop";
+* a keyed hash of your IP address, used to tell one visitor from another.
+
+Your IP address itself and your browser's full user-agent string are not stored, and the counter sets no cookies. These records are kept on Cloudflare without a fixed expiry date. Aggregate statistics and the map of approximate locations are public on the [visitor map page](https://visitor-map.hqfang.workers.dev/); the list of individual visits is visible only to me.
+
+Visits are not counted when your browser sends a Do Not Track or Global Privacy Control signal. You can also opt out in any browser by opening [this link](https://hq-fang.github.io/#visitor-map-ignore) once; the choice is remembered in that browser's local storage.
