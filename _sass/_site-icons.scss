@@ -1,0 +1,34 @@
+/* ==========================================================================
+   ICONS THIS SITE USES
+   ==========================================================================
+   Only the icons named here get a CSS rule, and only their glyphs are in the
+   icon fonts the site serves (assets/webfonts/, assets/fonts/). The complete
+   fonts are kept, unserved, in _icon-fonts/.
+
+   To use another icon:
+     1. add its Font Awesome name (without "fa-") or Academicons name (without
+        "ai-") to the list below;
+     2. run  scripts/subset_icon_fonts.py  to rebuild the served fonts;
+     3. rebuild the site.
+   An icon that is used in a page but missing here shows as an empty box; the
+   script reports any it finds in a built _site/. */
+
+/* Font Awesome 6 Free: solid and brands */
+$site-icons: (
+  /* contact links and footer */
+  envelope, github, linkedin, x-twitter, rss-square,
+  /* masthead: theme switch */
+  sun, moon,
+  /* publication link pills and their counts */
+  file-lines, globe, database, cubes-stacked, blog, newspaper, ranking-star, link,
+  quote-right, star,
+  /* news list toggle */
+  chevron-down,
+  /* page meta on the terms page, and the code-block marker in _syntax.scss */
+  calendar, file-text, code
+);
+
+/* Academicons */
+$site-academicons: (
+  google-scholar
+);

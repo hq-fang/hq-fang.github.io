@@ -117,6 +117,19 @@
   .social-icons {
     a {
       white-space: nowrap;
+      /* tap target of at least 24 by 24px on screen (27px before the page's 0.9 zoom). The
+         padding is taken back by equal negative margins, so the row keeps its height and
+         position. The Google Scholar glyph is narrower than the others, so a minimum width
+         moves the icons after it about 2px to the right; the rest stay where they were. */
+      display: inline-block;
+      box-sizing: border-box;
+      min-width: 27px;
+      padding-top: 7px;
+      padding-bottom: 7px;
+      margin-top: -7px;
+      margin-bottom: -7px;
+      padding-left: 4.5px;
+      margin-left: -4.5px;
     }
   }
 }

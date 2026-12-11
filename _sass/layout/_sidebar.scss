@@ -426,6 +426,11 @@
     font-size: 0;
     line-height: 1;
     text-decoration: none;
+    /* tap target: the link's box grows by this padding and the equal negative margin takes
+       the growth back, so the icon stays where it is while about 27 by 28px answers a tap
+       (24px on screen after the page's 0.9 zoom) */
+    padding: 4.5px 1.5px;
+    margin: -4.5px -1.5px;
 
     &:hover {
       text-decoration: none;

@@ -68,9 +68,10 @@ a {
   color: var(--global-link-color);
 }
 
-/* Apply focus state */
+/* Apply focus state: the outline is for keyboard focus only. With plain :focus it also stayed
+   on whatever was last clicked with the mouse (a link opened in a new tab, the theme switch). */
 
-a:focus {
+a:focus-visible {
   @extend %tab-focus;
 }
 

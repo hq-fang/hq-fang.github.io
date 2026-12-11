@@ -35,6 +35,11 @@
       icon.classList.toggle("fa-sun", theme !== "dark");
       icon.classList.toggle("fa-moon", theme === "dark");
     }
+    // The control says what pressing it will do.
+    const control = $("#theme-toggle [role='button']");
+    if (control) {
+      control.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
   };
 
   const initTheme = () => {
@@ -43,7 +48,7 @@
     if (!toggle) {
       return;
     }
-    toggle.addEventListener("click", () => {
+    const switchTheme = () => {
       const next = currentTheme() === "dark" ? "light" : "dark";
       try {
         localStorage.setItem("theme", next);
@@ -51,6 +56,15 @@
         /* private mode: the choice just won't persist */
       }
       applyTheme(next);
+    };
+    toggle.addEventListener("click", switchTheme);
+    // The control is a link without an address, so the keyboard needs telling: Enter and
+    // Space press it, as they do a button.
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        switchTheme();
+      }
     });
   };
 
@@ -170,7 +184,7 @@
       buttons.forEach((button) => {
         const isActive = button.dataset.publicationSwitch === name;
         button.classList.toggle("is-active", isActive);
-        button.setAttribute("aria-selected", String(isActive));
+        button.setAttribute("aria-pressed", String(isActive));
       });
       views.forEach((view) => {
         view.hidden = view.dataset.publicationView !== name;
@@ -183,7 +197,8 @@
   /* ---------------------------------------------------- publication videos */
 
   // Videos ship without a `src`: the poster <img> shows immediately, and the MP4 is only
-  // fetched when the card scrolls into view. Videos in the hidden "All publications" tab
+  // fetched once at least half of the video is on screen (a card that merely peeks in at
+  // the bottom of the window costs nothing). Videos in the hidden "All publications" tab
   // never download unless that tab is opened. With Data Saver, a 2G connection or
   // "reduce motion", the poster simply stays.
   const initPublicationVideos = () => {
@@ -252,7 +267,9 @@
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            // "In view" means at least half visible: that is when a video loads and plays,
+            // and when less than half is left it pauses.
+            if (entry.intersectionRatio >= 0.5) {
               inView.add(entry.target);
             } else {
               inView.delete(entry.target);
@@ -260,7 +277,7 @@
           });
           refresh();
         },
-        { rootMargin: "200px 0px" },
+        { threshold: [0, 0.5] },
       );
       videos.forEach((video) => observer.observe(video));
     } else {

@@ -4,7 +4,12 @@
 /* Font Awesome uses the Unicode Private Use Area (PUA) to ensure screen
 readers do not read off random characters that represent icons */
 
+// Site change: only the icons listed in _sass/_site-icons.scss get a rule (the
+// stock loop emitted about 2,000 rules, half of the stylesheet, for icons the
+// site never shows).
 @each $name, $icon in $fa-icons {
-  .#{$fa-css-prefix}-#{$name}::before { content: unquote("\"#{ $icon }\""); }
+  @if index($site-icons, $name) {
+    .#{$fa-css-prefix}-#{$name}::before { content: unquote("\"#{ $icon }\""); }
+  }
 }
 

@@ -135,7 +135,8 @@ blockquote {
 /* links */
 
 a {
-  &:focus {
+  /* keyboard focus only; see _reset.scss */
+  &:focus-visible {
     @extend %tab-focus;
   }
 

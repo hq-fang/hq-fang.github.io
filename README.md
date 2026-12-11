@@ -2,8 +2,15 @@
 
 How this site differs from the stock template, and how to maintain it:
 
-- **Publication videos** are lazy-loaded behind a poster image. After adding or replacing an
+- **Publication videos** are lazy-loaded behind a poster image: a video is fetched and played once
+  at least half of it is on screen, and paused when less than half is left. After adding or replacing an
   MP4 in `images/publications/`, generate its poster (macOS): `swift scripts/make_video_posters.swift`.
+- **Icons** are still Font Awesome and Academicons font glyphs, but the fonts the site serves hold only
+  the icons it uses (about 13 KB instead of 334 KB), and only those icons get a CSS rule. The list is
+  `_sass/_site-icons.scss`; the complete fonts are kept, unserved, in `_icon-fonts/`. To use another
+  icon, add its name to the list and run `python3 scripts/subset_icon_fonts.py` (needs
+  `pip install fonttools brotli`), which also reports icons used in a built `_site/` but missing from
+  the list (`--check-site _site`). An icon missing from the list shows as an empty box.
 - **News**: the list has `class="home-news__list is-collapsed"`, so only the first 5 items show (from the
   first paint) until the chevron is clicked.
 - **JavaScript** is a single dependency-free file, `assets/js/site.js` (no jQuery, no npm build step).

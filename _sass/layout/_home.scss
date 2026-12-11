@@ -519,6 +519,20 @@ html:not(.js) .home-news__list.is-collapsed::after {
   display: none !important;
 }
 
+/* Without JavaScript the switch cannot work, so every paper is listed once and the switch is
+   left out. (The page head takes `no-js` off <html> as soon as scripts run.) */
+.no-js .publication-switch {
+  display: none;
+}
+
+.no-js .home-publications__view[data-publication-view="selected"] {
+  display: none !important;
+}
+
+.no-js .home-publications__view[data-publication-view="all"][hidden] {
+  display: block !important;
+}
+
 .publication-card {
   display: grid;
   grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
@@ -976,5 +990,27 @@ html[data-theme="dark"] {
      the same size as in the taller desktop box. */
   .industry-entry__logo--nvidia {
     transform: scale(1.6);
+  }
+}
+
+/* Tap targets on touch screens (WCAG 2.5.8 asks for 24 by 24 px). The pills and the two switch
+   buttons keep their size and look; an invisible layer extends the area that answers a tap
+   to 27px, which is 24px on screen after the page's 0.9 zoom. Rows of pills are 7px apart, so
+   the extended areas do not meet. Mouse users are left exactly as before. */
+@media (pointer: coarse) {
+  .publication-chip,
+  .publication-switch__button {
+    position: relative;
+  }
+
+  .publication-chip::after,
+  .publication-switch__button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 27px;
+    transform: translateY(-50%);
   }
 }

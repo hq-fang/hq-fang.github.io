@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Source of images/share-card.jpg, the 1200x630 picture that link previews (Slack, iMessage,
+  LinkedIn, ...) show for this site. To regenerate after changing the text or the photo, open
+  this file in a browser window of exactly 1200x630 CSS pixels and save a screenshot, e.g.
+
+    npx playwright screenshot --viewport-size=1200,630 scripts/share-card/card.html card.png
+
+  then convert it to JPEG (quality about 90) as images/share-card.jpg.
+  Colours and fonts follow the site's light theme (_sass/theme/_default_light.scss).
+-->
+<html lang="en">
+<meta charset="utf-8">
+<title>Share card</title>
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box;
+    display: flex; align-items: center; gap: 72px; padding: 0 96px;
+    background: #FBFAF8; color: #2E2A3B;
+    font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  }
+  .photo {
+    flex: none; width: 340px; height: 340px; border-radius: 50%;
+    background: url("../../images/bio-photo-real.jpg") center / cover;
+    box-shadow: 0 0 0 6px #FBFAF8, 0 0 0 8px #E9E6E2, 0 18px 40px rgba(46, 42, 59, 0.14);
+  }
+  h1 { margin: 0 0 20px; font-size: 76px; line-height: 1.05; font-weight: 700; letter-spacing: -0.5px; }
+  .role { margin: 0; font-size: 34px; line-height: 1.4; }
+  .rule { width: 88px; height: 6px; margin: 30px 0 26px; border-radius: 3px; background: #6C4EAD; }
+  .topic { margin: 0; font-size: 28px; line-height: 1.35; color: #686277; }
+  .url { position: absolute; left: 96px; bottom: 44px; font-size: 24px; color: #6C4EAD; font-weight: 700; }
+</style>
+<body>
+  <div class="photo" role="img" aria-label="Portrait of Haoquan Fang"></div>
+  <div>
+    <h1>Haoquan Fang</h1>
+    <p class="role">CS PhD Student @ Stanford</p>
+    <p class="role">Research Intern @ NVIDIA</p>
+    <div class="rule"></div>
+    <p class="topic">PhD student advised by Prof Fei-Fei Li.<br>Working on robot learning and foundation<br>models for robotic manipulation.</p>
+  </div>
+  <div class="url">hq-fang.github.io</div>
+</body>
+</html>
