@@ -41,16 +41,16 @@ media:
   type: video
   src: /images/publications/20261007_touchscale.mp4
   alt: TouchScale expanding video montage showing diverse human interactions across everyday environments
-  playback_rate: 3
+  playback_rate: 2
 links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2610.10288'
-    citations: 0
+    citations: 6
   - label: Code
     kind: code
     url: 'https://github.com/phai-lab/touchscale'
-    stars: 13
+    stars: 14
   - label: Website
     kind: website
     url: 'https://touch-scale.github.io/'
@@ -65,5 +65,5 @@ links:
     url: 'https://x.com/hq_fang/status/2108308740063862897'
 citation:
   provider: googlescholar
-  google_scholar_id: 'O-D4QqsAAAAJ:roLk4NBRz8UC'
+  google_scholar_id: 'O-D4QqsAAAAJ:kNdYIx-mwKoC'
   id: 'arXiv:2610.10288'

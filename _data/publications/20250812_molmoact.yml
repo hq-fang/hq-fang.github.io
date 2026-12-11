@@ -47,16 +47,16 @@ media:
   type: video
   src: /images/publications/20250812_molmoact.mp4
   alt: MolmoAct teaser video
-  playback_rate: 3
+  playback_rate: 2
 links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2508.07917'
-    citations: 248
+    citations: 293
   - label: Code
     kind: code
     url: 'https://github.com/allenai/molmoact'
-    stars: 393
+    stars: 396
   - label: Blog
     kind: blog
     url: 'https://allenai.org/blog/molmoact'

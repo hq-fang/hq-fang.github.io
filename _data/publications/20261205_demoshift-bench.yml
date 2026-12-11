@@ -1,0 +1,43 @@
+title: 'DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?'
+date: 2026-12-05
+selected: false
+selected_order: none
+authors:
+  # The paper's '*' on the first author notes a research visit, not co-first authorship, so no mark here.
+  - name: Minyoung Lee
+  - name: Zhanpeng Luo
+  - name: Jaehyeon Son
+  - name: Crimson Stambaugh
+  - name: Chuning Zhu
+  - name: Haoquan Fang
+    highlight: true
+  - name: Ranjay Krishna
+  - name: Zsolt Kira
+  # Corresponding authors; the site's dagger legend instead denotes second authors.
+  - name: Junsuk Choe
+  - name: Jaemin Cho
+venue:
+  - text: 'arXiv 2026'
+media:
+  type: video
+  src: /images/publications/20261205_demoshift-bench.mp4
+  alt: DemoShift-Bench video mosaic of human demonstration recordings from varied viewpoints alongside robot arms carrying out the demonstrated tabletop tasks
+  playback_rate: 1
+links:
+  - label: Paper
+    kind: paper
+    url: 'https://arxiv.org/abs/2612.08887'
+    citations: 0
+  - label: Code
+    kind: code
+    url: 'https://github.com/MYMY-young/DemoShift-Bench'
+    stars: 7
+  - label: Website
+    kind: website
+    url: 'https://demoshift.github.io/'
+  - label: Post
+    kind: post
+    url: 'https://x.com/hq_fang/status/2130365373589475341'
+citation:
+  provider: googlescholar
+  id: 'arXiv:2612.08887'
