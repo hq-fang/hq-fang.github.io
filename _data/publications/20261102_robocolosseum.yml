@@ -60,7 +60,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2611.02497'
-    citations: 1
+    citations: 2
   - label: Code
     kind: code
     url: 'https://github.com/RoboColosseum/RoboColosseum'
