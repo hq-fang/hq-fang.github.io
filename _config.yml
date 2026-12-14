@@ -142,7 +142,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
+og_image                 : "share-card.jpg" # 1200x630 link-preview picture; source: scripts/share-card/card.html
 og_description           : "Haoquan Fang is a CS PhD student at Stanford University working on robot learning." # Search / link-preview description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
@@ -163,7 +163,6 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -202,6 +201,16 @@ exclude:
   - _pages/collection-archive.html
   - _pages/tag-archive.html
   - _pages/year-archive.html
+  # Repository files that are not part of the site
+  - CONTRIBUTING.md
+  - docker-compose.yaml
+  - scripts
+  - citations
+  # Originals kept in the repository; the site uses the smaller copies made from them
+  - images/bio-photo-real.jpg
+  - images/favicon-source-original.png
+  - images/favicon-source-transparent.png
+  - images/logos/logo_nvidia-source.png
 keep_files:
   - .git
   - .svn
