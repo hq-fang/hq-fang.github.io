@@ -18,6 +18,7 @@ My research interests lie broadly in robot learning. In particular, I focus on d
 
 ## News {#news}
 <ul class="home-news__list is-collapsed" id="news-list" data-collapsible-list data-expand-label="Expand news" data-collapse-label="Collapse news">
+  <li><span class="list-date">Dec 2026</span>Our paper <em><a href="https://touch-scale.github.io/">TouchScale</a></em> has been accepted to <a href="https://iclr.cc/">ICLR 2027</a>.</li>
   <li><span class="list-date">Dec 2026</span>Our paper <em><a href="https://demoshift.github.io/">DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?</a></em> has been preprinted to arXiv.</li>
   <li><span class="list-date">Nov 2026</span>We are launching <em><a href="https://robocolosseum.ai/blog/evaluating-physical-intelligence-in-the-wild/">RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild</a></em>.</li>
   <li><span class="list-date">Nov 2026</span>Our paper <em><a href="https://allenai.org/blog/molmoact2">MolmoAct2</a></em> won <b>Best Paper Award</b> at <a href="https://actiongapworkshop.github.io/">G2A</a> @ CoRL 2026.</li>
