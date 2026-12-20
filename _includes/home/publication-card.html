@@ -100,6 +100,7 @@
             {% if link.kind == prioritized_kind %}
               {% assign link_citations = link.citations | default: 0 | plus: 0 %}
               {% assign link_stars = link.stars | default: 0 | plus: 0 %}
+              {% assign link_downloads = link.downloads | default: 0 | plus: 0 %}
               {% if link.url contains "://" %}
                 {% assign link_href = link.url %}
               {% else %}
@@ -139,6 +140,12 @@
                     <span>{{ link_stars }}</span>
                     <i class="fa-solid fa-star publication-chip__metric-icon publication-chip__metric-icon--stars" aria-hidden="true"></i>
                   </span>
+                {% elsif link_downloads > 0 %}
+                  {% capture link_downloads_text %}{% include home/compact-number.html value=link_downloads %}{% endcapture %}
+                  <span class="publication-chip__metric publication-chip__metric--downloads" aria-label="{{ link_downloads }} downloads">
+                    <span>{{ link_downloads_text | strip }}</span>
+                    <i class="fa-solid fa-download publication-chip__metric-icon publication-chip__metric-icon--downloads" aria-hidden="true"></i>
+                  </span>
                 {% endif %}
               </a>
             {% endif %}
@@ -148,6 +155,7 @@
           {% unless prioritized_link_kinds contains link.kind %}
             {% assign link_citations = link.citations | default: 0 | plus: 0 %}
             {% assign link_stars = link.stars | default: 0 | plus: 0 %}
+            {% assign link_downloads = link.downloads | default: 0 | plus: 0 %}
             {% if link.url contains "://" %}
               {% assign link_href = link.url %}
             {% else %}
@@ -186,6 +194,12 @@
                 <span class="publication-chip__metric publication-chip__metric--stars" aria-label="{{ link_stars }} GitHub stars">
                   <span>{{ link_stars }}</span>
                   <i class="fa-solid fa-star publication-chip__metric-icon publication-chip__metric-icon--stars" aria-hidden="true"></i>
+                </span>
+              {% elsif link_downloads > 0 %}
+                {% capture link_downloads_text %}{% include home/compact-number.html value=link_downloads %}{% endcapture %}
+                <span class="publication-chip__metric publication-chip__metric--downloads" aria-label="{{ link_downloads }} downloads">
+                  <span>{{ link_downloads_text | strip }}</span>
+                  <i class="fa-solid fa-download publication-chip__metric-icon publication-chip__metric-icon--downloads" aria-hidden="true"></i>
                 </span>
               {% endif %}
             </a>

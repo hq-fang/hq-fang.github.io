@@ -15,6 +15,17 @@ SERPAPI_PAGE_SIZE = 100
 
 GOOGLE_SCHOLAR_PROVIDERS = %w[googlescholar google_scholar].freeze
 
+HUGGINGFACE_HOSTS = %w[huggingface.co www.huggingface.co hf.co].freeze
+HUGGINGFACE_API = "https://huggingface.co/api"
+# First path segments on huggingface.co that are not a model owner.
+HUGGINGFACE_NON_REPO_PATHS = %w[api blog docs join login models organizations papers posts pricing settings spaces tasks].freeze
+HUGGINGFACE_LIST_PAGE_SIZE = 1000
+HUGGINGFACE_MAX_LIST_PAGES = 20
+# A collection with more items than this from one owner is counted from the owner's
+# repository list (a few requests) instead of one request per item.
+HUGGINGFACE_SINGLE_LOOKUP_LIMIT = 10
+HUGGINGFACE_REQUEST_DELAY_SECONDS = 0.2
+
 def load_yaml(path, permitted_classes: [])
   YAML.safe_load(File.read(path), permitted_classes: permitted_classes, aliases: true) || {}
 end
@@ -27,9 +38,10 @@ def load_site_config
   load_yaml(CONFIG_PATH)
 end
 
-def fetch_json(url, headers: {}, max_attempts: 3, log_url: nil)
+def fetch_json(url, headers: {}, max_attempts: 3, log_url: nil, on_response: nil, max_redirects: 0)
   uri = URI(url)
   request_label = log_url || url
+  redirects = 0
   (1..max_attempts).each do |attempt|
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = uri.scheme == "https"
@@ -43,7 +55,22 @@ def fetch_json(url, headers: {}, max_attempts: 3, log_url: nil)
       end
 
       response = http.request(request)
-      return JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
+      if response.is_a?(Net::HTTPSuccess)
+        payload = JSON.parse(response.body)
+        on_response&.call(response)
+        return payload
+      end
+
+      # Followed only when the caller asks for it, and only within the same host.
+      location = response["location"]
+      if response.is_a?(Net::HTTPRedirection) && location && redirects < max_redirects
+        target = URI.join(uri.to_s, location)
+        if target.host == uri.host
+          uri = target
+          redirects += 1
+          redo
+        end
+      end
 
       warn "Request failed for #{request_label}: HTTP #{response.code}"
       if response.code.to_i == 429 && attempt < max_attempts
@@ -268,6 +295,131 @@ def fetch_github_repo_star_counts(publication)
   end
 end
 
+# What a Hugging Face link points at: a model, a dataset or a collection.
+def huggingface_target_from_url(url)
+  return nil unless url.is_a?(String) && !url.empty?
+
+  uri = URI.parse(url)
+  return nil unless HUGGINGFACE_HOSTS.include?(uri.host)
+
+  segments = uri.path.split("/").reject(&:empty?)
+  case segments[0]
+  when "collections", "datasets"
+    return nil if segments.length < 3
+
+    { "type" => segments[0].chomp("s"), "id" => segments[1, 2].join("/") }
+  else
+    return nil if segments.length < 2 || HUGGINGFACE_NON_REPO_PATHS.include?(segments[0])
+
+    { "type" => "model", "id" => segments[0, 2].join("/") }
+  end
+rescue URI::InvalidURIError
+  nil
+end
+
+# Returns the parsed response and, when the list continues, the address of its next page.
+def fetch_huggingface_json(url)
+  next_url = nil
+  payload = fetch_json(
+    url,
+    headers: { "User-Agent" => USER_AGENT },
+    max_redirects: 3, # a renamed repository answers with a redirect to its new name
+    on_response: ->(response) { next_url = response["link"].to_s[/<([^>]+)>;\s*rel="next"/, 1] }
+  )
+  sleep(HUGGINGFACE_REQUEST_DELAY_SECONDS)
+  [payload, next_url]
+rescue URI::InvalidURIError => error
+  warn "Request failed for #{url}: #{error.class}: #{error.message}"
+  [nil, nil]
+end
+
+# All-time downloads of one model or dataset. (The "downloads" the API returns by
+# default covers the last 30 days only.)
+def fetch_huggingface_repo_downloads(type, id)
+  payload, = fetch_huggingface_json("#{HUGGINGFACE_API}/#{type}s/#{id}?expand%5B%5D=downloadsAllTime")
+  count = payload.is_a?(Hash) ? payload["downloadsAllTime"] : nil
+  count.is_a?(Integer) ? count : nil
+end
+
+# All-time downloads of every model or dataset of one owner, keyed by lower-case id.
+def fetch_huggingface_owner_downloads(type, owner)
+  counts = {}
+  url = "#{HUGGINGFACE_API}/#{type}s?author=#{URI.encode_www_form_component(owner)}" \
+        "&expand%5B%5D=downloadsAllTime&limit=#{HUGGINGFACE_LIST_PAGE_SIZE}"
+
+  HUGGINGFACE_MAX_LIST_PAGES.times do
+    payload, url = fetch_huggingface_json(url)
+    break unless payload.is_a?(Array)
+
+    payload.each do |repo|
+      next unless repo.is_a?(Hash) && repo["id"].is_a?(String) && repo["downloadsAllTime"].is_a?(Integer)
+
+      counts[repo["id"].downcase] = repo["downloadsAllTime"]
+    end
+    break unless url
+  end
+
+  counts
+end
+
+# All-time downloads of the models and datasets in a collection, added up (papers
+# and Spaces have none). Returns nil unless every one of them has a number, so a
+# failed request can never show up as a drop in the total.
+def fetch_huggingface_collection_downloads(id, owner_downloads)
+  payload, = fetch_huggingface_json("#{HUGGINGFACE_API}/collections/#{id}")
+  items = payload.is_a?(Hash) ? payload["items"] : nil
+  return nil unless items.is_a?(Array)
+
+  repos = items.select do |item|
+    item.is_a?(Hash) && %w[model dataset].include?(item["type"]) && item["id"].is_a?(String)
+  end
+  return nil if repos.empty?
+
+  total = 0
+  repos.group_by { |item| [item["type"], item["id"].split("/").first.to_s] }.each do |(type, owner), group|
+    listing_key = "#{type}/#{owner.downcase}"
+    if !owner_downloads.key?(listing_key) && group.length > HUGGINGFACE_SINGLE_LOOKUP_LIMIT
+      owner_downloads[listing_key] = fetch_huggingface_owner_downloads(type, owner)
+    end
+    listing = owner_downloads[listing_key] || {}
+
+    unlisted = group.count { |item| !listing.key?(item["id"].downcase) }
+    if unlisted > HUGGINGFACE_SINGLE_LOOKUP_LIMIT
+      warn "Hugging Face collection #{id}: no download count for #{unlisted} #{type}s; keeping the stored number."
+      return nil
+    end
+
+    group.each do |item|
+      count = listing[item["id"].downcase] || fetch_huggingface_repo_downloads(type, item["id"])
+      if count.nil?
+        warn "Hugging Face collection #{id}: no download count for #{item['id']}; keeping the stored number."
+        return nil
+      end
+
+      total += count
+    end
+  end
+
+  total
+end
+
+# Download counts for the publication's Hugging Face links, keyed by link URL.
+def fetch_huggingface_download_counts(publication, owner_downloads)
+  Array(publication["links"]).each_with_object({}) do |link, download_counts|
+    url = link.is_a?(Hash) ? link["url"] : nil
+    target = huggingface_target_from_url(url)
+    next unless target
+
+    count =
+      if target["type"] == "collection"
+        fetch_huggingface_collection_downloads(target["id"], owner_downloads)
+      else
+        fetch_huggingface_repo_downloads(target["type"], target["id"])
+      end
+    download_counts[url] = count unless count.nil?
+  end
+end
+
 def extract_yaml_scalar(line, key)
   match = line.match(/^\s*#{Regexp.escape(key)}:\s*(.*?)\s*$/)
   return nil unless match
@@ -299,7 +451,7 @@ def update_link_integer_field(block_lines, field_name, value)
   [updated_block, updated_block != block_lines]
 end
 
-def update_metric_link_block(block_lines, citation_count, repo_star_counts)
+def update_metric_link_block(block_lines, citation_count, repo_star_counts, download_counts = {})
   link_hash = {}
 
   block_lines.each do |line|
@@ -314,12 +466,15 @@ def update_metric_link_block(block_lines, citation_count, repo_star_counts)
 
   repo = github_repo_for_link(link_hash)
   star_count = repo && repo_star_counts[repo]
-  return [block_lines, false] if star_count.nil?
+  return update_link_integer_field(block_lines, "stars", star_count) unless star_count.nil?
 
-  update_link_integer_field(block_lines, "stars", star_count)
+  download_count = download_counts[link_hash["url"]]
+  return [block_lines, false] if download_count.nil?
+
+  update_link_integer_field(block_lines, "downloads", download_count)
 end
 
-def replace_link_metric_fields(content, citation_count, repo_star_counts)
+def replace_link_metric_fields(content, citation_count, repo_star_counts, download_counts = {})
   lines = content.lines
   links_index = lines.index { |line| line =~ /^links:\s*$/ }
   return [content, false] unless links_index
@@ -343,7 +498,7 @@ def replace_link_metric_fields(content, citation_count, repo_star_counts)
     if lines[index] =~ /^\s{2}-\s/
       block_end = index + 1
       block_end += 1 while block_end < section_end && lines[block_end] !~ /^\s{2}-\s/
-      updated_block, block_updated = update_metric_link_block(lines[index...block_end], citation_count, repo_star_counts)
+      updated_block, block_updated = update_metric_link_block(lines[index...block_end], citation_count, repo_star_counts, download_counts)
       rebuilt_lines.concat(updated_block)
       updated ||= block_updated
       index = block_end
@@ -410,12 +565,15 @@ def replace_google_scholar_id(content, google_scholar_id)
   [lines.join, true]
 end
 
+return unless __FILE__ == $PROGRAM_NAME
+
 publication_entries = Dir.glob(PUBLICATION_GLOB).sort.map { |path| [path, load_publication(path)] }
 needs_google_scholar = publication_entries.any? do |_path, publication|
   GOOGLE_SCHOLAR_PROVIDERS.include?(publication.dig("citation", "provider"))
 end
 google_scholar_index = needs_google_scholar ? build_google_scholar_article_index(load_site_config) : nil
 
+huggingface_owner_downloads = {}
 changed_files = []
 
 publication_entries.each do |path, publication|
@@ -437,7 +595,8 @@ publication_entries.each do |path, publication|
   sleep(REQUEST_DELAY_SECONDS)
 
   repo_star_counts = fetch_github_repo_star_counts(publication)
-  content, field_updated = replace_link_metric_fields(content, citation_count, repo_star_counts)
+  download_counts = fetch_huggingface_download_counts(publication, huggingface_owner_downloads)
+  content, field_updated = replace_link_metric_fields(content, citation_count, repo_star_counts, download_counts)
   updated ||= field_updated
 
   content, field_updated = remove_top_level_block(content, "metrics")

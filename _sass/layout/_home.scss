@@ -817,6 +817,12 @@ html:not(.js) .home-news__list.is-collapsed::after {
   --publication-chip-icon-glyph-offset-y: -0.02em;
 }
 
+.publication-chip .publication-chip__metric-icon--downloads {
+  color: var(--global-accent-color);
+  font-size: 0.76em;
+  --publication-chip-icon-glyph-offset-y: -0.02em;
+}
+
 .publication-card__highlight {
   display: inline-flex;
   align-items: center;
@@ -940,7 +946,8 @@ html[data-theme="dark"] {
 
   .publication-chip__metric,
   .publication-chip__metric-icon--citations,
-  .publication-chip__metric-icon--stars {
+  .publication-chip__metric-icon--stars,
+  .publication-chip__metric-icon--downloads {
     color: var(--global-accent-color-soft);
   }
 

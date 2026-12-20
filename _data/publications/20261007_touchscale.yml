@@ -60,6 +60,7 @@ links:
   - label: Dataset
     kind: dataset
     url: 'https://huggingface.co/datasets/2077AIDataFoundation/TouchScale'
+    downloads: 59086
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2108308740063862897'

@@ -46,6 +46,7 @@ links:
   - label: Dataset
     kind: dataset
     url: 'https://huggingface.co/datasets/PointArena/pointarena-data'
+    downloads: 13254
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/1924516643369107958'

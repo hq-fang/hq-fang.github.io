@@ -1,0 +1,14 @@
+{%- comment -%}
+  Writes a count the short way: 847, 2.6k, 17k, 422k, 1.6M.
+  Usage: {% include home/compact-number.html value=some_number %}
+{%- endcomment -%}
+{%- assign compact_number = include.value | plus: 0 -%}
+{%- if compact_number < 1000 -%}
+  {{- compact_number -}}
+{%- elsif compact_number < 9950 -%}
+  {{- compact_number | divided_by: 1000.0 | round: 1 | remove: ".0" -}}k
+{%- elsif compact_number < 999500 -%}
+  {{- compact_number | divided_by: 1000.0 | round -}}k
+{%- else -%}
+  {{- compact_number | divided_by: 1000000.0 | round: 1 | remove: ".0" -}}M
+{%- endif -%}
