@@ -52,7 +52,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2508.07917'
-    citations: 311
+    citations: 313
   - label: Code
     kind: code
     url: 'https://github.com/allenai/molmoact'
@@ -63,11 +63,11 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact-689697591a3936fba38174d7'
-    downloads: 113876
+    downloads: 113953
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact-data-mixture-6897e583e13b6c2cf3ea2b80'
-    downloads: 918219
+    downloads: 921592
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/1955296974128718176'
