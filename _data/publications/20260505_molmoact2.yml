@@ -68,7 +68,7 @@ links:
   - label: Code
     kind: code
     url: 'https://github.com/allenai/molmoact2'
-    stars: 848
+    stars: 849
   - label: Blog
     kind: blog
     url: 'https://allenai.org/blog/molmoact2'
@@ -78,23 +78,23 @@ links:
   - label: Finetuned Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-finetuned-models'
-    downloads: 177297
+    downloads: 177715
   - label: Base Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-models'
-    downloads: 263983
+    downloads: 264121
   - label: MolmoAct2-Bimanual YAM Dataset
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-bimanualyam-dataset'
-    downloads: 1558964
+    downloads: 1567824
   - label: Robotics Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-datasets'
-    downloads: 452213
+    downloads: 453170
   - label: ER Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmo2-er-datasets'
-    downloads: 99885
+    downloads: 100621
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2051728136828772833'
