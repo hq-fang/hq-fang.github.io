@@ -61,6 +61,7 @@ My research interests lie broadly in robot learning. In particular, I focus on d
   <li class="resume-entry">
     <p class="resume-entry__heading">MolmoAct2: Action Reasoning Models for Real-World Deployment</p>
     <ul class="resume-entry__details">
+      <li><span class="list-date">Dec 2026</span>Invited Talk at <a href="https://luma.com/saturdayrobotic">Saturday Robotics</a>, Hosted by <a href="https://junfanz1.github.io/">Junfan Zhu</a></li>
       <li><span class="list-date">Dec 2026</span>Keynote Speech at <a href="https://ttcl-agents.github.io/">TTCL @ NeurIPS 2026</a></li>
       <li><span class="list-date">Nov 2026</span>Invited Group Talk at <a href="https://svl.stanford.edu/">Stanford Vision and Learning Lab</a>, Hosted by Prof <a href="https://profiles.stanford.edu/fei-fei-li/">Fei-Fei Li</a></li>
       <li><span class="list-date">Nov 2026</span>Best Paper Presentation at <a href="https://actiongapworkshop.github.io/">G2A @ CoRL 2026</a></li>
@@ -75,6 +76,7 @@ My research interests lie broadly in robot learning. In particular, I focus on d
   <li class="resume-entry">
     <p class="resume-entry__heading">MolmoAct: Action Reasoning Models that can Reason in Space</p>
     <ul class="resume-entry__details">
+      <li><span class="list-date">Dec 2026</span>Invited Talk at <a href="https://luma.com/saturdayrobotic">Saturday Robotics</a>, Hosted by <a href="https://junfanz1.github.io/">Junfan Zhu</a></li>
       <li><span class="list-date">Aug 2025</span>Invited Talk at <a href="https://www.genesis.ai/">Genesis AI</a>, Hosted by Dr <a href="https://zswang666.github.io/">Johnson Wang</a></li>
       <li><span class="list-date">Aug 2025</span>Invited Talk at <a href="https://deepmind.google/models/gemini-robotics/">Google DeepMind Gemini Robotics</a>, Hosted by <a href="https://tedxiao.me/">Ted Xiao</a></li>
       <li><span class="list-date">Aug 2025</span>Invited Talk at <a href="https://www.youtube.com/@RoboPapers">RoboPaper Podcast</a>, Hosted by Dr <a href="https://cpaxton.github.io/">Chris Paxton</a></li>
@@ -87,6 +89,7 @@ My research interests lie broadly in robot learning. In particular, I focus on d
   <li class="resume-entry">
     <p class="resume-entry__heading">SAM2Act: Integrating Visual Foundation Model with A Memory Architecture for Robotic Manipulation</p>
     <ul class="resume-entry__details">
+      <li><span class="list-date">Dec 2026</span>Invited Talk at <a href="https://luma.com/saturdayrobotic">Saturday Robotics</a>, Hosted by <a href="https://junfanz1.github.io/">Junfan Zhu</a></li>
       <li><span class="list-date">Jun 2025</span>Oral Presentation at <a href="https://foundation-models-meet-embodied-agents.github.io/cvpr2025/">FMEA @ CVPR 2025</a></li>
       <li><span class="list-date">Apr 2025</span>Oral Presentation at <a href="https://www.robot-learning.ml/2025/">WRL @ ICLR 2025</a></li>
       <li><span class="list-date">Feb 2025</span>Invited Group Talk at <a href="https://raivn.cs.washington.edu/">UW RAIVN Lab</a>, Hosted by Prof <a href="https://ranjaykrishna.com/">Ranjay Krishna</a></li>
