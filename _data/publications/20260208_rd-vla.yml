@@ -37,6 +37,10 @@ links:
   - label: Website
     kind: website
     url: 'https://rd-vla.github.io/'
+  - label: Models
+    kind: models
+    url: 'https://huggingface.co/collections/hqfang/rd-vla-6b2d85973828656de94c2681'
+    downloads: 635
   - label: Post
     kind: post
     url: 'https://x.com/DJiafei/status/2021250248082092094'
