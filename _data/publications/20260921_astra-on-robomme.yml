@@ -26,6 +26,10 @@ links:
   - label: Website
     kind: website
     url: 'https://bingaochen.github.io/Astra-on-RoboMME/'
+  - label: Model
+    kind: models
+    url: 'https://huggingface.co/bingaochen/Astra-on-RoboMME-Monitor'
+    downloads: 147
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2102152925476704340'

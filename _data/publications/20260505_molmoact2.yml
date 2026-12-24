@@ -78,23 +78,27 @@ links:
   - label: Finetuned Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-finetuned-models'
-    downloads: 178120
+    downloads: 178317
   - label: Base Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-models'
-    downloads: 264201
+    downloads: 264285
   - label: MolmoAct2-Bimanual YAM Dataset
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-bimanualyam-dataset'
-    downloads: 1580029
+    downloads: 1591241
   - label: Robotics Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-datasets'
-    downloads: 455286
+    downloads: 457793
   - label: ER Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmo2-er-datasets'
-    downloads: 101327
+    downloads: 103439
+  - label: Eval Rollouts
+    kind: dataset
+    url: 'https://huggingface.co/collections/allenai/molmoact2-eval-rollouts'
+    downloads: 111043
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2051728136828772833'
