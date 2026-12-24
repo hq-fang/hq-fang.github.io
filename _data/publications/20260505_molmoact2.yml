@@ -64,7 +64,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2605.02881'
-    citations: 164
+    citations: 167
   - label: Code
     kind: code
     url: 'https://github.com/allenai/molmoact2'
@@ -78,23 +78,23 @@ links:
   - label: Finetuned Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-finetuned-models'
-    downloads: 177715
+    downloads: 178120
   - label: Base Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact2-models'
-    downloads: 264121
+    downloads: 264201
   - label: MolmoAct2-Bimanual YAM Dataset
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-bimanualyam-dataset'
-    downloads: 1567824
+    downloads: 1580029
   - label: Robotics Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact2-datasets'
-    downloads: 453170
+    downloads: 455286
   - label: ER Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmo2-er-datasets'
-    downloads: 100621
+    downloads: 101327
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2051728136828772833'
