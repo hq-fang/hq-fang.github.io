@@ -60,11 +60,11 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2611.02497'
-    citations: 5
+    citations: 7
   - label: Code
     kind: code
     url: 'https://github.com/RoboColosseum/RoboColosseum'
-    stars: 15
+    stars: 16
   - label: Website
     kind: website
     url: 'https://robocolosseum.ai/'

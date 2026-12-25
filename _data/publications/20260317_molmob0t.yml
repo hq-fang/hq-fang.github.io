@@ -66,11 +66,11 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/pdf/2603.16861'
-    citations: 39
+    citations: 40
   - label: Code (Data)
     kind: code
     url: 'https://github.com/allenai/molmospaces'
-    stars: 555
+    stars: 556
   - label: Code (Models)
     kind: code
     url: 'https://github.com/allenai/MolmoBot'
