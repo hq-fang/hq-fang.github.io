@@ -46,7 +46,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2610.10288'
-    citations: 10
+    citations: 11
   - label: Code
     kind: code
     url: 'https://github.com/phai-lab/touchscale'
@@ -60,7 +60,7 @@ links:
   - label: Dataset
     kind: dataset
     url: 'https://huggingface.co/datasets/2077AIDataFoundation/TouchScale'
-    downloads: 59506
+    downloads: 59547
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2108308740063862897'

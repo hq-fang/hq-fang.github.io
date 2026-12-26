@@ -77,15 +77,15 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-models'
-    downloads: 3628
+    downloads: 3741
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-datasets'
-    downloads: 32619
+    downloads: 33433
   - label: Rollouts
     kind: dataset
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-rollouts'
-    downloads: 26238
+    downloads: 26863
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2118107864665587726'
