@@ -70,11 +70,11 @@ links:
   - label: Code (Data)
     kind: code
     url: 'https://github.com/allenai/molmospaces'
-    stars: 558
+    stars: 557
   - label: Code (Models)
     kind: code
     url: 'https://github.com/allenai/MolmoBot'
-    stars: 126
+    stars: 127
   - label: Blog
     kind: blog
     url: 'https://allenai.org/blog/molmobot-robot-manipulation'
@@ -84,11 +84,11 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmobot-models'
-    downloads: 2703
+    downloads: 2734
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmobot-data'
-    downloads: 743440
+    downloads: 744755
   - label: Post
     kind: post
     url: 'https://x.com/allen_ai/status/2031752021355667830'
