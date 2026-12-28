@@ -84,11 +84,11 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmobot-models'
-    downloads: 2734
+    downloads: 2748
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmobot-data'
-    downloads: 744755
+    downloads: 746797
   - label: Post
     kind: post
     url: 'https://x.com/allen_ai/status/2031752021355667830'
