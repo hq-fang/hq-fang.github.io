@@ -66,11 +66,11 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/pdf/2603.16861'
-    citations: 27
+    citations: 28
   - label: Code (Data)
     kind: code
     url: 'https://github.com/allenai/molmospaces'
-    stars: 557
+    stars: 559
   - label: Code (Models)
     kind: code
     url: 'https://github.com/allenai/MolmoBot'
@@ -84,11 +84,11 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmobot-models'
-    downloads: 2748
+    downloads: 2763
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmobot-data'
-    downloads: 746797
+    downloads: 750711
   - label: Post
     kind: post
     url: 'https://x.com/allen_ai/status/2031752021355667830'

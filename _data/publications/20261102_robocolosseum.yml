@@ -60,7 +60,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2611.02497'
-    citations: 7
+    citations: 8
   - label: Code
     kind: code
     url: 'https://github.com/RoboColosseum/RoboColosseum'
@@ -77,15 +77,15 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-models'
-    downloads: 4012
+    downloads: 4106
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-datasets'
-    downloads: 34772
+    downloads: 35246
   - label: Rollouts
     kind: dataset
     url: 'https://huggingface.co/collections/RoboColosseum/robocolosseum-rollouts'
-    downloads: 27631
+    downloads: 27911
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2118107864665587726'
