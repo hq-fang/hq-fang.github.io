@@ -63,11 +63,11 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/allenai/molmoact-689697591a3936fba38174d7'
-    downloads: 114611
+    downloads: 114708
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/collections/allenai/molmoact-data-mixture-6897e583e13b6c2cf3ea2b80'
-    downloads: 934278
+    downloads: 937037
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/1955296974128718176'
