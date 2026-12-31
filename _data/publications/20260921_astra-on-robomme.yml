@@ -22,14 +22,14 @@ links:
   - label: Code
     kind: code
     url: 'https://github.com/bingaochen/Astra-on-RoboMME'
-    stars: 34
+    stars: 35
   - label: Website
     kind: website
     url: 'https://bingaochen.github.io/Astra-on-RoboMME/'
   - label: Model
     kind: models
     url: 'https://huggingface.co/bingaochen/Astra-on-RoboMME-Monitor'
-    downloads: 158
+    downloads: 159
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/2102152925476704340'
