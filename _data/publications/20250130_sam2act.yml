@@ -43,11 +43,11 @@ links:
   - label: Datasets
     kind: dataset
     url: 'https://huggingface.co/datasets/hqfang/sam2act-datasets'
-    downloads: 17032
+    downloads: 17044
   - label: MemoryBench
     kind: dataset
     url: 'https://huggingface.co/datasets/hqfang/memorybench'
-    downloads: 8410
+    downloads: 8444
   - label: Post
     kind: post
     url: 'https://x.com/hq_fang/status/1885105252971798682'

@@ -40,7 +40,7 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/hqfang/rd-vla-6b2d85973828656de94c2681'
-    downloads: 679
+    downloads: 685
   - label: Post
     kind: post
     url: 'https://x.com/DJiafei/status/2021250248082092094'
