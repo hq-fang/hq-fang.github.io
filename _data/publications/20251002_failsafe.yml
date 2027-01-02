@@ -22,7 +22,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2510.01642'
-    citations: 76
+    citations: 78
   - label: Code
     kind: code
     url: 'https://github.com/Jimntu/FailSafe_code'
@@ -33,7 +33,7 @@ links:
   - label: Dataset
     kind: dataset
     url: 'https://huggingface.co/datasets/onepiece1999/failsafe_data'
-    downloads: 2854
+    downloads: 2864
   - label: Post
     kind: post
     url: 'https://x.com/DJiafei/status/1986136467002040625'

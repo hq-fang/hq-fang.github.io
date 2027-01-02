@@ -29,7 +29,7 @@ links:
   - label: Paper
     kind: paper
     url: 'https://arxiv.org/abs/2602.07845'
-    citations: 36
+    citations: 37
   - label: Code
     kind: code
     url: 'https://github.com/rd-vla/rd-vla'
@@ -40,7 +40,7 @@ links:
   - label: Models
     kind: models
     url: 'https://huggingface.co/collections/hqfang/rd-vla-6b2d85973828656de94c2681'
-    downloads: 685
+    downloads: 690
   - label: Post
     kind: post
     url: 'https://x.com/DJiafei/status/2021250248082092094'
